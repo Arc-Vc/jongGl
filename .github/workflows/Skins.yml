@@ -1,0 +1,205 @@
+name: Check new skins
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.zip'
+      - '**.ZIP'
+      - '.github/workflows/check-new-skins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-new-skins
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            /zip-links.txt
+            /new-skins.txt
+            /packs.json
+          sparse-checkout-cone-mode: false
+
+      - name: Check every folder
+        env:
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: main
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import subprocess
+          from collections import defaultdict
+          from datetime import datetime
+          from pathlib import Path
+          from urllib.parse import quote, unquote
+          from zoneinfo import ZoneInfo
+
+          repo = os.environ["REPOSITORY"]
+          branch = os.environ["BRANCH"]
+          raw = f"https://raw.githubusercontent.com/{repo}/{quote(branch)}/"
+          now = datetime.now(ZoneInfo("Asia/Manila")).strftime("%Y-%m-%d %I:%M %p")
+          width = 70
+
+          listing = subprocess.run(["git", "ls-tree", "-r", "-z", "HEAD"],
+                                   capture_output=True, check=True).stdout.decode("utf-8")
+          packs = {}
+          for row in listing.split("\0"):
+              if not row:
+                  continue
+              info, path = row.split("\t", 1)
+              if path.lower().endswith(".zip"):
+                  packs[path] = info.split()[2]
+
+          links_file = Path("zip-links.txt")
+          state_file = Path("packs.json")
+          log_file = Path("new-skins.txt")
+
+          if state_file.exists():
+              before = json.loads(state_file.read_text("utf-8"))
+          elif links_file.exists():
+              before = {}
+              for line in links_file.read_text("utf-8").splitlines():
+                  if line.strip().startswith(raw):
+                      path = unquote(line.strip()[len(raw):])
+                      before[path] = packs.get(path, "")
+          else:
+              before = None
+
+          first_run = before is None
+          if first_run:
+              before = dict(packs)
+
+          added = set(packs) - set(before)
+          removed = set(before) - set(packs)
+          changed = {p for p in packs if p in before and packs[p] != before[p]}
+
+          gone_by_id = defaultdict(list)
+          for path in sorted(removed):
+              gone_by_id[before[path]].append(path)
+          moved = {}
+          for path in sorted(added):
+              if packs[path] and gone_by_id.get(packs[path]):
+                  moved[path] = gone_by_id[packs[path]].pop(0)
+          added -= set(moved)
+          removed -= set(moved.values())
+
+          def folder_of(path):
+              return path.rsplit("/", 1)[0] if "/" in path else "(no folder)"
+
+          old_folders = {folder_of(p) for p in before}
+          old_heroes = {p.split("/")[0] for p in before}
+
+          by_folder = defaultdict(list)
+          for mark, paths in (("+ new", added), ("~ updated", changed), ("- removed", removed)):
+              for path in paths:
+                  by_folder[folder_of(path)].append(f"{mark}: {path.rsplit('/', 1)[-1]}")
+          for path, old in moved.items():
+              by_folder[folder_of(path)].append(f"> moved: {path.rsplit('/', 1)[-1]} (was {old})")
+
+          entry = []
+          for folder in sorted(by_folder, key=str.casefold):
+              label = ""
+              if folder.split("/")[0] not in old_heroes:
+                  label = "  NEW HERO"
+              elif folder not in old_folders:
+                  label = "  NEW SKIN"
+              entry.append(f"[{folder}]{label}")
+              entry += [f"  {row}" for row in sorted(by_folder[folder], key=str.casefold)]
+              entry.append("")
+
+          odd = defaultdict(list)
+          for path in packs:
+              parts = path.split("/")
+              if len(parts) != 3:
+                  odd[folder_of(path), "should be Hero/Skin/file.zip"].append(path)
+              elif not parts[2].lower().startswith(parts[0].lower() + " "):
+                  odd[folder_of(path), f"file name should start with '{parts[0]}'"].append(path)
+              elif " - " not in parts[2]:
+                  odd[folder_of(path), "needs ' - ' before the skin it replaces"].append(path)
+          problems = []
+          for (folder, reason), paths in sorted(odd.items()):
+              example = min(paths).rsplit("/", 1)[-1]
+              problems.append(f"{folder} ({len(paths)}): {reason}, for example `{example}`")
+          same = defaultdict(list)
+          for path, blob in packs.items():
+              same[blob].append(path)
+          for paths in same.values():
+              if len(paths) > 1:
+                  problems.append("same file more than once: " + " | ".join(sorted(paths)))
+
+          heroes = defaultdict(lambda: defaultdict(list))
+          for path in packs:
+              parts = path.split("/")
+              hero = parts[0] if len(parts) > 1 else "(no folder)"
+              heroes[hero]["/".join(parts[1:-1]) or "main folder"].append(path)
+
+          bar = "=" * width
+          out = [bar, "ZIP DOWNLOAD CATALOG".center(width).rstrip(), bar, "",
+                 f"Repository    : {repo}",
+                 f"Total ZIPs    : {len(packs)}",
+                 f"Total heroes  : {len(heroes)}",
+                 f"Total folders : {sum(len(s) for s in heroes.values())}", "",
+                 bar, "INDEX".center(width).rstrip(), bar, ""]
+          for hero in sorted(heroes, key=str.casefold):
+              count = sum(len(files) for files in heroes[hero].values())
+              out.append(f"  {hero} ".ljust(width - 8, ".") + f" {count:>5}")
+          out.append("")
+          for hero in sorted(heroes, key=str.casefold):
+              count = sum(len(files) for files in heroes[hero].values())
+              out += [bar, f"{hero.upper()}  ({count} ZIP{'' if count == 1 else 's'})", bar, ""]
+              for skin in sorted(heroes[hero], key=str.casefold):
+                  files = sorted(heroes[hero][skin], key=str.casefold)
+                  out += [f"  [{skin}]  ({len(files)})", "  " + "-" * (width - 2)]
+                  for number, path in enumerate(files, 1):
+                      out += [f"  {number:02d}. {path.rsplit('/', 1)[-1]}", f"      {raw}{quote(path)}", ""]
+          links_file.write_text("\n".join(out) + "\n", "utf-8")
+          state_file.write_text(json.dumps(packs, indent=0, sort_keys=True, ensure_ascii=False) + "\n", "utf-8")
+
+          totals = f"{len(added)} new, {len(changed)} updated, {len(moved)} moved, {len(removed)} removed"
+          if entry:
+              past = log_file.read_text("utf-8") if log_file.exists() else ""
+              log_file.write_text("\n".join([bar, f"{now}  ({totals})", bar, ""] + entry) + "\n" + past, "utf-8")
+
+          summary = ["### Skin check", "", f"{len(packs)} packs, {len(heroes)} heroes. {totals}.", ""]
+          if first_run:
+              summary += ["First run: this is the starting list. New packs show up from the next upload.", ""]
+          if entry:
+              summary += ["```", *entry, "```", ""]
+          if problems:
+              summary += [f"#### Check these names ({len(problems)})", ""] + [f"- {row}" for row in problems]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write("\n".join(summary) + "\n")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as handle:
+              handle.write(f"COMMIT_MESSAGE=Update skin list: {totals}\n")
+          print(totals)
+          PY
+
+      - name: Save the lists
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
+          for f in zip-links.txt packs.json new-skins.txt; do
+            if [ -f "$f" ]; then git add --sparse "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "$COMMIT_MESSAGE"
+          git push origin HEAD:main
