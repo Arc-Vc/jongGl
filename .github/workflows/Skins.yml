@@ -1,4 +1,4 @@
-name: Check new skins
+name: Update skins
 
 on:
   push:
@@ -7,20 +7,21 @@ on:
     paths:
       - '**.zip'
       - '**.ZIP'
-      - '.github/workflows/check-new-skins.yml'
+  schedule:
+    - cron: '23 18 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: check-new-skins
-  cancel-in-progress: true
+  group: update-skins
+  cancel-in-progress: false
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,7 +31,106 @@ jobs:
             /zip-links.txt
             /new-skins.txt
             /packs.json
+            /pulled.json
           sparse-checkout-cone-mode: false
+
+      - name: Use my name for commits
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "$OWNER"
+          git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
+
+      - name: Pull new skins
+        env:
+          SOURCE: injctr/large
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import shutil
+          import subprocess
+          import tempfile
+          from collections import defaultdict
+          from pathlib import Path
+
+          source = os.environ["SOURCE"]
+          file_limit = 100 * 1024 * 1024
+          push_limit = 700 * 1024 * 1024
+          state_file = Path("pulled.json")
+
+
+          def git(*args, folder=".", feed=None):
+              return subprocess.run(["git", "-C", str(folder), *args], input=feed,
+                                    stdout=subprocess.PIPE, check=True).stdout
+
+
+          def packs_in(folder):
+              found = {}
+              for row in git("ls-tree", "-r", "-z", "HEAD", folder=folder).decode("utf-8").split("\0"):
+                  if row:
+                      info, path = row.split("\t", 1)
+                      mode, _, blob = info.split()
+                      if mode.startswith("100") and path.lower().endswith(".zip"):
+                          found[path] = blob
+              return found
+
+
+          def save(paths, message):
+              state_file.write_text(json.dumps(pulled, indent=0, sort_keys=True, ensure_ascii=False) + "\n", "utf-8")
+              feed = "\0".join([*paths, str(state_file)]).encode("utf-8")
+              git("--literal-pathspecs", "add", "--sparse", "--pathspec-from-file=-", "--pathspec-file-nul", feed=feed)
+              if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode:
+                  git("commit", "-q", "-m", message)
+
+
+          theirs = Path(tempfile.mkdtemp()) / "source"
+          subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout",
+                          f"https://github.com/{source}.git", str(theirs)], check=True)
+          there, here = packs_in(theirs), packs_in(".")
+          pulled = json.loads(state_file.read_text("utf-8")) if state_file.exists() else {}
+
+          wanted = defaultdict(list)
+          for path, blob in there.items():
+              if here.get(path) == blob:
+                  pulled[path] = blob
+              elif pulled.get(path) != blob:
+                  wanted[path.rsplit("/", 1)[0]].append(path)
+
+          total = sum(len(paths) for paths in wanted.values())
+          lines = [f"### Pulled from {source}", "", f"{total} new or updated packs.", ""]
+          waiting = 0
+          for folder in sorted(wanted, key=str.casefold):
+              paths = sorted(wanted[folder])
+              git("--literal-pathspecs", "checkout", "-q", "HEAD", "--pathspec-from-file=-", "--pathspec-file-nul",
+                  folder=theirs, feed="\0".join(paths).encode("utf-8"))
+              copied = []
+              for path in paths:
+                  size = (theirs / path).stat().st_size
+                  if size >= file_limit:
+                      lines.append(f"- {path}: skipped, over GitHub's 100 MB limit")
+                      continue
+                  Path(path).parent.mkdir(parents=True, exist_ok=True)
+                  shutil.move(theirs / path, path)
+                  pulled[path] = there[path]
+                  copied.append(path)
+                  waiting += size
+              if not copied:
+                  continue
+              new = sum(path not in here for path in copied)
+              text = f"{folder}: {new} new, {len(copied) - new} updated"
+              save(copied, f"Add {text}")
+              lines.append(f"- {text}")
+              print(text)
+              if waiting >= push_limit:
+                  git("push", "-q", "origin", "HEAD:main")
+                  waiting = 0
+          save([], "Remember pulled skins")
+          git("push", "-q", "origin", "HEAD:main")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n\n")
+          PY
 
       - name: Check every folder
         env:
@@ -188,12 +288,7 @@ jobs:
           PY
 
       - name: Save the lists
-        env:
-          OWNER: ${{ github.repository_owner }}
-          OWNER_ID: ${{ github.repository_owner_id }}
         run: |
-          git config user.name "$OWNER"
-          git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
           for f in zip-links.txt packs.json new-skins.txt; do
             if [ -f "$f" ]; then git add --sparse "$f"; fi
           done
