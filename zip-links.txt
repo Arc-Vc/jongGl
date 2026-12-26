@@ -3,9 +3,9 @@
 ======================================================================
 
 Repository    : Arc-Vc/jongGl
-Total ZIPs    : 2639
+Total ZIPs    : 2696
 Total heroes  : 123
-Total folders : 384
+Total folders : 392
 
 ======================================================================
                                 INDEX
@@ -18,7 +18,7 @@ Total folders : 384
   Alpha ......................................................    40
   Alucard ....................................................    47
   Angela .....................................................    50
-  Argus ......................................................    11
+  Argus ......................................................    12
   Arlott .....................................................     7
   Atlas ......................................................    14
   Aulus ......................................................     4
@@ -50,7 +50,7 @@ Total folders : 384
   Floryn .....................................................    16
   Franco .....................................................    22
   Fredrinn ...................................................    14
-  Freya ......................................................    11
+  Freya ......................................................    33
   Gatotkaca ..................................................    10
   Gloo .......................................................     5
   Gord .......................................................    12
@@ -66,15 +66,15 @@ Total folders : 384
   Helcurt ....................................................    11
   Hilda ......................................................     5
   Irithel ....................................................    14
-  Ixia .......................................................     5
+  Ixia .......................................................     9
   Jawhead ....................................................     9
   Johnson ....................................................    22
   Joy ........................................................     9
   Julian .....................................................    19
-  Kadita .....................................................     5
+  Kadita .....................................................    12
   Kagura .....................................................    52
   Kaja .......................................................     4
-  Kalea ......................................................     5
+  Kalea ......................................................     8
   Karina .....................................................     6
   Karrie .....................................................    20
   Khufra .....................................................     7
@@ -86,14 +86,14 @@ Total folders : 384
   Lesley .....................................................    61
   Ling .......................................................    50
   Lou Yi .....................................................    13
-  Lukas ......................................................     2
+  Lukas ......................................................     8
   Lunox ......................................................    27
   Lylia ......................................................    20
   Martis .....................................................    14
   Masha ......................................................     6
   Mathilda ...................................................     4
   Melissa ....................................................    10
-  Minotaur ...................................................     9
+  Minotaur ...................................................    16
   Minsitthar .................................................     7
   Miya .......................................................    66
   Moskov .....................................................    37
@@ -114,7 +114,7 @@ Total folders : 384
   Selena .....................................................    57
   Silvanna ...................................................    17
   Sun ........................................................    31
-  Suyou ......................................................     5
+  Suyou ......................................................     9
   Terizla ....................................................     6
   Thamuz .....................................................    11
   Tigreal ....................................................     5
@@ -130,7 +130,7 @@ Total folders : 384
   YSS ........................................................     8
   Yu Zhong ...................................................    18
   Yve ........................................................     3
-  Zetian .....................................................     2
+  Zetian .....................................................     5
   Zhask ......................................................    10
   Zhuxin .....................................................     5
   Zilong .....................................................    34
@@ -872,7 +872,7 @@ ANGELA  (50 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Angela/Sanrio/Angela%20Sanrio%20-%20VENOM.zip
 
 ======================================================================
-ARGUS  (11 ZIPs)
+ARGUS  (12 ZIPs)
 ======================================================================
 
   [Collector]  (6)
@@ -894,6 +894,11 @@ ARGUS  (11 ZIPs)
 
   06. Argus Collector - Starlight.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Argus/Collector/Argus%20Collector%20-%20Starlight.zip
+
+  [Customized]  (1)
+  --------------------------------------------------------------------
+  01. Argus x Aizen.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Argus/Customized/Argus%20x%20Aizen.zip
 
   [Starwars]  (5)
   --------------------------------------------------------------------
@@ -3325,7 +3330,7 @@ FREDRINN  (14 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Fredrinn/Starlight/Fredrinn%20Starlight%20-%20Sparkle.zip
 
 ======================================================================
-FREYA  (11 ZIPs)
+FREYA  (33 ZIPs)
 ======================================================================
 
   [Legend]  (9)
@@ -3364,6 +3369,76 @@ FREYA  (11 ZIPs)
 
   02. Freya Luckybox - Default.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Luckybox/Freya%20Luckybox%20-%20Default.zip
+
+  [M8]  (11)
+  --------------------------------------------------------------------
+  01. Freya M8 - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Basic.zip
+
+  02. Freya M8 - Christmas.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Christmas.zip
+
+  03. Freya M8 - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Default.zip
+
+  04. Freya M8 - Elite.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Elite.zip
+
+  05. Freya M8 - Epic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Epic.zip
+
+  06. Freya M8 - Legend.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Legend.zip
+
+  07. Freya M8 - Luckybox.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Luckybox.zip
+
+  08. Freya M8 - New Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20New%20Starlight.zip
+
+  09. Freya M8 - Old Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Old%20Starlight.zip
+
+  10. Freya M8 - SABER.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20SABER.zip
+
+  11. Freya M8 - Summer.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/M8/Freya%20M8%20-%20Summer.zip
+
+  [Prime]  (11)
+  --------------------------------------------------------------------
+  01. Freya Prime - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Basic.zip
+
+  02. Freya Prime - Christmas.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Christmas.zip
+
+  03. Freya Prime - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Default.zip
+
+  04. Freya Prime - Elite.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Elite.zip
+
+  05. Freya Prime - Epic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Epic.zip
+
+  06. Freya Prime - Legend.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Legend.zip
+
+  07. Freya Prime - Luckybox.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Luckybox.zip
+
+  08. Freya Prime - New Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20New%20Starlight.zip
+
+  09. Freya Prime - Old Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Old%20Starlight.zip
+
+  10. Freya Prime - SABER.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20SABER.zip
+
+  11. Freya Prime - Summer.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Freya/Prime/Freya%20Prime%20-%20Summer.zip
 
 ======================================================================
 GATOTKACA  (10 ZIPs)
@@ -4735,8 +4810,22 @@ IRITHEL  (14 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Irithel/Zodiac/Irithel%20Zodiac%20-%20Old%20Starlight.zip
 
 ======================================================================
-IXIA  (5 ZIPs)
+IXIA  (9 ZIPs)
 ======================================================================
+
+  [Collector]  (4)
+  --------------------------------------------------------------------
+  01. Ixia Collector - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Ixia/Collector/Ixia%20Collector%20-%20Basic.zip
+
+  02. Ixia Collector - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Ixia/Collector/Ixia%20Collector%20-%20Default.zip
+
+  03. Ixia Collector - Metro Zero.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Ixia/Collector/Ixia%20Collector%20-%20Metro%20Zero.zip
+
+  04. Ixia Collector - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Ixia/Collector/Ixia%20Collector%20-%20Starlight.zip
 
   [Metro Zero]  (3)
   --------------------------------------------------------------------
@@ -4973,8 +5062,31 @@ JULIAN  (19 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Julian/Mystic/Julian%20Mystic%20-%20JJK.zip
 
 ======================================================================
-KADITA  (5 ZIPs)
+KADITA  (12 ZIPs)
 ======================================================================
+
+  [Avatar]  (7)
+  --------------------------------------------------------------------
+  01. Kadita Avatar - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Basic.zip
+
+  02. Kadita Avatar - Create.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Create.zip
+
+  03. Kadita Avatar - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Default.zip
+
+  04. Kadita Avatar - Elite.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Elite.zip
+
+  05. Kadita Avatar - MPL.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20MPL.zip
+
+  06. Kadita Avatar - Special.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Special.zip
+
+  07. Kadita Avatar - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kadita/Avatar/Kadita%20Avatar%20-%20Starlight.zip
 
   [Starlight]  (5)
   --------------------------------------------------------------------
@@ -5186,16 +5298,25 @@ KAJA  (4 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kaja/Luckybox/Kaja%20Luckybox%20-%20Default.zip
 
 ======================================================================
-KALEA  (5 ZIPs)
+KALEA  (8 ZIPs)
 ======================================================================
 
-  [Naruto]  (2)
+  [Naruto]  (5)
   --------------------------------------------------------------------
   01. Kalea Sakura - Basic.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kalea/Naruto/Kalea%20Sakura%20-%20Basic.zip
 
   02. Kalea Sakura - Default.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kalea/Naruto/Kalea%20Sakura%20-%20Default.zip
+
+  03. Kalea Sakura - Starlight Painted 1.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kalea/Naruto/Kalea%20Sakura%20-%20Starlight%20Painted%201.zip
+
+  04. Kalea Sakura - Starlight Painted 2.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kalea/Naruto/Kalea%20Sakura%20-%20Starlight%20Painted%202.zip
+
+  05. Kalea Sakura - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Kalea/Naruto/Kalea%20Sakura%20-%20Starlight.zip
 
   [Starlight 2026]  (3)
   --------------------------------------------------------------------
@@ -6249,16 +6370,36 @@ LOU YI  (13 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lou%20Yi/Create/Luo%20Yi%20Create%20-%20Starlight.zip
 
 ======================================================================
-LUKAS  (2 ZIPs)
+LUKAS  (8 ZIPs)
 ======================================================================
 
-  [Naruto]  (2)
+  [Naruto]  (5)
   --------------------------------------------------------------------
   01. Lukas Naruto - Basic.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Naruto/Lukas%20Naruto%20-%20Basic.zip
 
   02. Lukas Naruto - Default.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Naruto/Lukas%20Naruto%20-%20Default.zip
+
+  03. Lukas Naruto - Starlight Painted 1.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Naruto/Lukas%20Naruto%20-%20Starlight%20Painted%201.zip
+
+  04. Lukas Naruto - Starlight Painted 2.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Naruto/Lukas%20Naruto%20-%20Starlight%20Painted%202.zip
+
+  05. Lukas Naruto - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Naruto/Lukas%20Naruto%20-%20Starlight.zip
+
+  [Starlight]  (3)
+  --------------------------------------------------------------------
+  01. Lukas Starlight - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Starlight/Lukas%20Starlight%20-%20Basic.zip
+
+  02. Lukas Starlight - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Starlight/Lukas%20Starlight%20-%20Default.zip
+
+  03. Lukas Starlight - Naruto Uzumaki.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Lukas/Starlight/Lukas%20Starlight%20-%20Naruto%20Uzumaki.zip
 
 ======================================================================
 LUNOX  (27 ZIPs)
@@ -6552,7 +6693,7 @@ MELISSA  (10 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Melissa/JKK/Melissa%20JJK%20-%20Starlight.zip
 
 ======================================================================
-MINOTAUR  (9 ZIPs)
+MINOTAUR  (16 ZIPs)
 ======================================================================
 
   [Epic]  (4)
@@ -6568,6 +6709,29 @@ MINOTAUR  (9 ZIPs)
 
   04. Minotaur Epic - Season.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic/Minotaur%20Epic%20-%20Season.zip
+
+  [Epic Defiled]  (7)
+  --------------------------------------------------------------------
+  01. Minotaur Epic Delifiled - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Default.zip
+
+  02. Minotaur Epic Delifiled - Elite Bursting.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Elite%20Bursting.zip
+
+  03. Minotaur Epic Delifiled - Elite Sacred.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Elite%20Sacred.zip
+
+  04. Minotaur Epic Delifiled - Epic Nether.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Epic%20Nether.zip
+
+  05. Minotaur Epic Delifiled - Season.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Season.zip
+
+  06. Minotaur Epic Delifiled - Special.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Special.zip
+
+  07. Minotaur Epic Delifiled - Zodiac.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Minotaur/Epic%20Defiled/Minotaur%20Epic%20Delifiled%20-%20Zodiac.zip
 
   [Zodiac]  (5)
   --------------------------------------------------------------------
@@ -8190,16 +8354,28 @@ SUN  (31 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Sun/Lunar/Sun%20Lunar%20-%20Top%20up.zip
 
 ======================================================================
-SUYOU  (5 ZIPs)
+SUYOU  (9 ZIPs)
 ======================================================================
 
-  [Naruto]  (2)
+  [Naruto]  (6)
   --------------------------------------------------------------------
   01. Suyou Sasuke - Basic.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Basic.zip
 
   02. Suyou Sasuke - Default.zip
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Default.zip
+
+  03. Suyou Sasuke - Epic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Epic.zip
+
+  04. Suyou Sasuke - Starlight Painted 1.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Starlight%20Painted%201.zip
+
+  05. Suyou Sasuke - Starlight Painted 2.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Starlight%20Painted%202.zip
+
+  06. Suyou Sasuke - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Suyou/Naruto/Suyou%20Sasuke%20-%20Starlight.zip
 
   [Starlight]  (3)
   --------------------------------------------------------------------
@@ -9128,8 +9304,19 @@ YVE  (3 ZIPs)
       https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Yve/Starlight/Yve%20Starlight%20-%20Elite.zip
 
 ======================================================================
-ZETIAN  (2 ZIPs)
+ZETIAN  (5 ZIPs)
 ======================================================================
+
+  [Collector]  (3)
+  --------------------------------------------------------------------
+  01. Zetian Collector - Basic.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Zetian/Collector/Zetian%20Collector%20-%20Basic.zip
+
+  02. Zetian Collector - Default.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Zetian/Collector/Zetian%20Collector%20-%20Default.zip
+
+  03. Zetian Collector - Starlight.zip
+      https://raw.githubusercontent.com/Arc-Vc/jongGl/main/Zetian/Collector/Zetian%20Collector%20-%20Starlight.zip
 
   [Starlight]  (2)
   --------------------------------------------------------------------
